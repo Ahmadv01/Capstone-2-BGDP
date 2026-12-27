@@ -32,8 +32,8 @@ Node.js 22 (CI), Apache JMeter 5.6.3 (load test). Test library versions are pinn
 - Pipeline evidence: evidence/
 
 ## Pipeline runs
-- Blocked run: PASTE_LINK
-- Passing run: PASTE_LINK
+- Blocked run: https://github.com/Ahmadv01/Capstone-2-BGDP/actions/runs/52126956128
+- Passing run: https://github.com/Ahmadv01/Capstone-2-BGDP/actions/runs/52128105379
 
 ## Notes
 The SIT deploy step is simulated. The app under test is a local dummy bank with synthetic data.
