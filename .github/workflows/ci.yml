@@ -1,0 +1,36 @@
+name: CI
+on:
+  push:
+  pull_request:
+    branches: [main]
+env:
+  APP_PASSWORD: ci-dummy-${{ github.run_id }}
+jobs:
+  quality-gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: API suite (gate - 100% must pass)
+        run: |
+          node app/server.js &
+          timeout 30 bash -c 'until curl -sf localhost:3000 >/dev/null; do sleep 1; done'
+          npm run test:api
+          kill %1
+      - name: UI suite (gate - 100% must pass)
+        if: ${{ !cancelled() }}
+        run: npm run test:ui
+      - name: Build Allure report
+        if: ${{ !cancelled() }}
+        run: npm run report:ui
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: test-reports, path: "reports/\ntest-results/" }
+  deploy-sit:
+    needs: quality-gate
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "Simulated deploy to SIT"

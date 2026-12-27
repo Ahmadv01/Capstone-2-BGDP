@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Dummy Bank API" tests="19" time="0.049">
+  <testsuite name="API case" id="4a2a8c4f-04e4-4979-9ff2-0b970039833f" timestamp="2026-12-27T14:08:40.850Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Login succeeds: status 200" time="0.001" classname="ApiCase"/>
+    <testcase name="Login succeeds: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Login rejects wrong password: status 401" time="0.001" classname="ApiCase"/>
+    <testcase name="Login rejects wrong password: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Login rejects unknown user: status 401" time="0.001" classname="ApiCase"/>
+    <testcase name="Login rejects unknown user: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Login rejects empty body: status 401" time="0.001" classname="ApiCase"/>
+    <testcase name="Login rejects empty body: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Login rejects malformed JSON: status 401" time="0.001" classname="ApiCase"/>
+    <testcase name="Login rejects malformed JSON: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Balance of own account: status 200" time="0.001" classname="ApiCase"/>
+    <testcase name="Balance of own account: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Balance without token: status 401" time="0.001" classname="ApiCase"/>
+    <testcase name="Balance without token: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Balance of another account: status 403" time="0.001" classname="ApiCase"/>
+    <testcase name="Balance of another account: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Balance of unknown account: status 404" time="0.001" classname="ApiCase"/>
+    <testcase name="Balance of unknown account: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer succeeds: status 201" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer succeeds: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer of decimal amount: status 201" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer of decimal amount: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer rejects zero: status 400" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer rejects zero: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer rejects negative: status 400" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer rejects negative: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer rejects text amount: status 400" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer rejects text amount: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer rejects 3 decimals: status 400" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer rejects 3 decimals: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer rejects own account: status 400" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer rejects own account: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer rejects unknown recipient: status 404" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer rejects unknown recipient: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer rejects insufficient funds: status 422" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer rejects insufficient funds: schema" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer rejects malformed JSON: status 400" time="0.001" classname="ApiCase"/>
+    <testcase name="Transfer rejects malformed JSON: schema" time="0.001" classname="ApiCase"/>
+  </testsuite>
+</testsuites>

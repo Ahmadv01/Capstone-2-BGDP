@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Dummy Bank</title></head><body>
+<h1>Dummy Bank</h1>
+<section id="login">
+  <input id="username" placeholder="Account ID"> <input id="password" type="password" placeholder="Password">
+  <button id="login-btn">Log in</button>
+</section>
+<section id="dashboard" hidden>
+  <p>Balance: <span id="balance"></span> SAR</p>
+  <input id="to" placeholder="To account"> <input id="amount" type="number" step="0.01" placeholder="Amount">
+  <button id="transfer-btn">Transfer</button> <button id="logout-btn">Log out</button>
+</section>
+<p id="message" role="status"></p>
+<script>
+const $ = id => document.getElementById(id);
+let token, account;
+const api = async (path, body) => {
+  const r = await fetch(path, { method: body ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + token }, body: body && JSON.stringify(body) });
+  return { ok: r.ok, data: await r.json() };
+};
+const refresh = async () => { $('balance').textContent = (await api(`/api/accounts/${account}/balance`)).data.balance.toFixed(2); };
+$('login-btn').onclick = async () => {
+  const r = await api('/api/login', { username: $('username').value, password: $('password').value });
+  $('message').textContent = r.ok ? '' : r.data.error;
+  if (!r.ok) return;
+  ({ token, accountId: account } = r.data);
+  await refresh();
+  $('login').hidden = true; $('dashboard').hidden = false;
+};
+$('transfer-btn').onclick = async () => {
+  $('message').textContent = '';
+  const r = await api('/api/transfers', { toAccountId: $('to').value, amount: Number($('amount').value) });
+  if (r.ok) await refresh();
+  $('message').textContent = r.ok ? 'Transfer completed' : r.data.error;
+};
+$('logout-btn').onclick = () => location.reload();
+</script></body></html>

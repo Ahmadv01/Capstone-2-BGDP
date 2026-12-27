@@ -1,0 +1,49 @@
+
+3s
+Run npm run test:ui
+
+> test:ui
+> playwright test -c ui-tests/playwright.config.js
+
+
+Running 13 tests using 1 worker
+
+  ✓   1 ui-tests/tests/bank.spec.js:12:1 › valid login shows the balance (231ms)
+  ✓   2 ui-tests/tests/bank.spec.js:17:3 › login rejects wrong password (160ms)
+  ✓   3 ui-tests/tests/bank.spec.js:17:3 › login rejects unknown user (164ms)
+  ✓   4 ui-tests/tests/bank.spec.js:17:3 › login rejects empty fields (149ms)
+  ✓   5 ui-tests/tests/bank.spec.js:23:1 › transfer updates the balance (227ms)
+  ✓   6 ui-tests/tests/bank.spec.js:35:3 › transfer rejects zero amount (230ms)
+  ✓   7 ui-tests/tests/bank.spec.js:35:3 › transfer rejects negative amount (214ms)
+  ✓   8 ui-tests/tests/bank.spec.js:35:3 › transfer rejects own account (256ms)
+  ✓   9 ui-tests/tests/bank.spec.js:35:3 › transfer rejects unknown recipient (232ms)
+  ✓  10 ui-tests/tests/bank.spec.js:35:3 › transfer rejects insufficient funds (230ms)
+  ✓  11 ui-tests/tests/bank.spec.js:42:1 › logout returns to the login form (212ms)
+  ✓  12 ui-tests/tests/bank.spec.js:48:1 › password field is masked (97ms)
+  ✘  13 ui-tests/tests/bank.spec.js:51:1 › deliberate gate failure (86ms)
+
+
+  1) ui-tests/tests/bank.spec.js:51:1 › deliberate gate failure ────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      49 |   await expect(bank.password).toHaveAttribute('type', 'password');
+      50 | });
+    > 51 | test('deliberate gate failure', () => { expect(true).toBe(false); });
+         |                                                      ^
+      52 |
+        at /home/runner/work/Capstone-2-BGDP/Capstone-2-BGDP/ui-tests/tests/bank.spec.js:51:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bank-deliberate-gate-failure/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/bank-deliberate-gate-failure/error-context.md
+
+  1 failed
+    ui-tests/tests/bank.spec.js:51:1 › deliberate gate failure ─────────────────────────────────────
+  12 passed (3.1s)
+Error: Process completed with exit code 1.

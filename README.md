@@ -21,3 +21,19 @@ All customer data is synthetic.
 Commit a deliberately failing test, push, and screenshot the failed quality-gate job
 and the skipped deploy-sit job. Then revert the commit and capture the passing run.
 To block merging, require both jobs in the branch protection rules for main.
+
+## Tool versions
+Node.js 22 (CI), Apache JMeter 5.6.3 (load test). Test library versions are pinned in package-lock.json.
+
+## Other deliverables
+- Allure report: `npx allure open reports/allure`
+- Load test: load-tests/README.md (how to run) and load-tests/summary.md (results and findings)
+- Data masking and PDPL mapping: test-data/PDPL.md
+- Pipeline evidence: evidence/
+
+## Pipeline runs
+- Blocked run: PASTE_LINK
+- Passing run: PASTE_LINK
+
+## Notes
+The SIT deploy step is simulated. The app under test is a local dummy bank with synthetic data.

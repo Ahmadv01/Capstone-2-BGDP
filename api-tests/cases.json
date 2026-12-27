@@ -1,0 +1,410 @@
+[
+  {
+    "name": "Login succeeds",
+    "method": "POST",
+    "url": "/api/login",
+    "status": 200,
+    "schema": {
+      "type": "object",
+      "required": [
+        "token",
+        "accountId"
+      ],
+      "properties": {
+        "token": {
+          "type": "string"
+        },
+        "accountId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": false,
+    "body": "{\"username\":\"C040\",\"password\":\"{{password}}\"}"
+  },
+  {
+    "name": "Login rejects wrong password",
+    "method": "POST",
+    "url": "/api/login",
+    "status": 401,
+    "schema": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": false,
+    "body": "{\"username\":\"C040\",\"password\":\"wrong\"}"
+  },
+  {
+    "name": "Login rejects unknown user",
+    "method": "POST",
+    "url": "/api/login",
+    "status": 401,
+    "schema": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": false,
+    "body": "{\"username\":\"C999\",\"password\":\"{{password}}\"}"
+  },
+  {
+    "name": "Login rejects empty body",
+    "method": "POST",
+    "url": "/api/login",
+    "status": 401,
+    "schema": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": false,
+    "body": "{}"
+  },
+  {
+    "name": "Login rejects malformed JSON",
+    "method": "POST",
+    "url": "/api/login",
+    "status": 401,
+    "schema": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": false,
+    "body": "{bad"
+  },
+  {
+    "name": "Balance of own account",
+    "method": "GET",
+    "url": "/api/accounts/C040/balance",
+    "status": 200,
+    "schema": {
+      "type": "object",
+      "required": [
+        "accountId",
+        "balance",
+        "currency"
+      ],
+      "properties": {
+        "accountId": {
+          "type": "string"
+        },
+        "balance": {
+          "type": "number"
+        },
+        "currency": {
+          "const": "SAR"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": true,
+    "body": ""
+  },
+  {
+    "name": "Balance without token",
+    "method": "GET",
+    "url": "/api/accounts/C040/balance",
+    "status": 401,
+    "schema": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": false,
+    "body": ""
+  },
+  {
+    "name": "Balance of another account",
+    "method": "GET",
+    "url": "/api/accounts/C041/balance",
+    "status": 403,
+    "schema": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": true,
+    "body": ""
+  },
+  {
+    "name": "Balance of unknown account",
+    "method": "GET",
+    "url": "/api/accounts/C999/balance",
+    "status": 404,
+    "schema": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": true,
+    "body": ""
+  },
+  {
+    "name": "Transfer succeeds",
+    "method": "POST",
+    "url": "/api/transfers",
+    "status": 201,
+    "schema": {
+      "type": "object",
+      "required": [
+        "transferId",
+        "status",
+        "balance"
+      ],
+      "properties": {
+        "transferId": {
+          "type": "string"
+        },
+        "status": {
+          "const": "COMPLETED"
+        },
+        "balance": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": true,
+    "body": "{\"toAccountId\":\"C041\",\"amount\":10}"
+  },
+  {
+    "name": "Transfer of decimal amount",
+    "method": "POST",
+    "url": "/api/transfers",
+    "status": 201,
+    "schema": {
+      "type": "object",
+      "required": [
+        "transferId",
+        "status",
+        "balance"
+      ],
+      "properties": {
+        "transferId": {
+          "type": "string"
+        },
+        "status": {
+          "const": "COMPLETED"
+        },
+        "balance": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": true,
+    "body": "{\"toAccountId\":\"C041\",\"amount\":0.5}"
+  },
+  {
+    "name": "Transfer rejects zero",
+    "method": "POST",
+    "url": "/api/transfers",
+    "status": 400,
+    "schema": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": true,
+    "body": "{\"toAccountId\":\"C041\",\"amount\":0}"
+  },
+  {
+    "name": "Transfer rejects negative",
+    "method": "POST",
+    "url": "/api/transfers",
+    "status": 400,
+    "schema": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": true,
+    "body": "{\"toAccountId\":\"C041\",\"amount\":-5}"
+  },
+  {
+    "name": "Transfer rejects text amount",
+    "method": "POST",
+    "url": "/api/transfers",
+    "status": 400,
+    "schema": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": true,
+    "body": "{\"toAccountId\":\"C041\",\"amount\":\"10\"}"
+  },
+  {
+    "name": "Transfer rejects 3 decimals",
+    "method": "POST",
+    "url": "/api/transfers",
+    "status": 400,
+    "schema": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": true,
+    "body": "{\"toAccountId\":\"C041\",\"amount\":1.001}"
+  },
+  {
+    "name": "Transfer rejects own account",
+    "method": "POST",
+    "url": "/api/transfers",
+    "status": 400,
+    "schema": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": true,
+    "body": "{\"toAccountId\":\"C040\",\"amount\":1}"
+  },
+  {
+    "name": "Transfer rejects unknown recipient",
+    "method": "POST",
+    "url": "/api/transfers",
+    "status": 404,
+    "schema": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": true,
+    "body": "{\"toAccountId\":\"C999\",\"amount\":1}"
+  },
+  {
+    "name": "Transfer rejects insufficient funds",
+    "method": "POST",
+    "url": "/api/transfers",
+    "status": 422,
+    "schema": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": true,
+    "body": "{\"toAccountId\":\"C041\",\"amount\":9999999}"
+  },
+  {
+    "name": "Transfer rejects malformed JSON",
+    "method": "POST",
+    "url": "/api/transfers",
+    "status": 400,
+    "schema": {
+      "type": "object",
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auth": true,
+    "body": "{bad"
+  }
+]
