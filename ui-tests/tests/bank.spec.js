@@ -48,3 +48,4 @@ test('logout returns to the login form', async () => {
 test('password field is masked', async () => {
   await expect(bank.password).toHaveAttribute('type', 'password');
 });
+test('deliberate gate failure', () => { expect(true).toBe(false); });
